@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Wedding Invitation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- TEMPLE ENTRANCE -->
+
+    <section id="entrance" class="entrance">
+
+        <img class="divine"
+             src="assets/images/ganapathi.jpg"
+             alt="Lord Ganapathi">
+
+        <div class="door left"></div>
+
+        <div class="door right"></div>
+
+        <div id="flowers" aria-hidden="true"></div>
+
+        <div id="welcome">
+
+            <h1>శుభ వివాహం</h1>
+
+            <p>You are cordially invited</p>
+
+            <button id="openButton">
+                Open Invitation
+            </button>
+
+        </div>
+
+        <button id="continueButton" hidden>
+            View Invitation ↓
+        </button>
+
+    </section>
+
+
+    <!-- MAIN WEDDING INVITATION -->
+
+    <main id="invitation" hidden>
+
+
+        <!-- DIVINE BLESSINGS AND COUPLE -->
+
+        <section>
+
+            <p>॥ శ్రీ గణేశాయ నమః ॥</p>
+
+            <h1>శుభ వివాహం</h1>
+
+            <p>
+                With the divine blessings of Lord Ganapathi
+                and our beloved families, we cordially invite
+                you to celebrate our wedding.
+            </p>
+
+            <div class="ornament">
+                ❋ ───── ❋ ───── ❋
+            </div>
+
+            <div class="couple">
+
+                <!-- Groom -->
+
+                <article>
+
+                    <img class="portrait"
+                         src="assets/images/groom.jpg"
+                         alt="Groom">
+
+                    <h2 id="groomName"></h2>
+
+                    <p>Son of</p>
+
+                    <p id="groomParents"></p>
+
+                </article>
+
+                <span class="amp">&amp;</span>
+
+
+                <!-- Bride -->
+
+                <article>
+
+                    <img class="portrait"
+                         src="assets/images/bride.jpg"
+                         alt="Bride">
+
+                    <h2 id="brideName"></h2>
+
+                    <p>Daughter of</p>
+
+                    <p id="brideParents"></p>
+
+                </article>
+
+            </div>
+
+            <p class="quote">
+                Two hearts, one beautiful journey.
+            </p>
+
+        </section>
+
+
+        <!-- WEDDING COUNTDOWN AND EVENTS -->
+
+        <section>
+
+            <!-- COMPACT COUNTDOWN -->
+
+            <div class="wedding-countdown">
+
+                <div class="card-divider">
+                    ❦ ───── ❦ ───── ❦
+                </div>
+
+                <p class="quote">
+                    Counting down to our big day
+                </p>
+
+                <div class="countdown-row"
+                     id="countdownRow">
+
+                    <div>
+
+                        <strong id="countdownDays">
+                            00
+                        </strong>
+
+                        <span>Days</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="countdownHours">
+                            00
+                        </strong>
+
+                        <span>Hours</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="countdownMinutes">
+                            00
+                        </strong>
+
+                        <span>Mins</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="countdownSeconds">
+                            00
+                        </strong>
+
+                        <span>Secs</span>
+
+                    </div>
+
+                </div>
+
+                <p id="countdownMessage" hidden>
+                    Our wedding day has arrived!
+                </p>
+
+                <div class="card-divider">
+                    ❦ ───── ❦ ───── ❦
+                </div>
+
+            </div>
+
+
+            <!-- WEDDING CELEBRATIONS -->
+
+            <h2>Wedding Celebrations</h2>
+
+            <div class="events-container">
+
+
+                <!-- FIXATION -->
+
+                <article class="event-card decorated-card">
+
+                    <span class="card-corners"
+                          aria-hidden="true">
+                    </span>
+
+                    <div class="event-icon">❋</div>
+
+                    <h3>Fixation</h3>
+
+                    <div class="card-divider">
+                        ─ ❦ ─
+                    </div>
+
+                    <p id="fixationDate"></p>
+
+                    <p id="fixationTime"></p>
+
+                </article>
+
+
+                <!-- RECEPTION -->
+
+                <article class="event-card decorated-card">
+
+                    <span class="card-corners"
+                          aria-hidden="true">
+                    </span>
+
+                    <div class="event-icon">❋</div>
+
+                    <h3>Reception</h3>
+
+                    <div class="card-divider">
+                        ─ ❦ ─
+                    </div>
+
+                    <p id="receptionDate"></p>
+
+                    <p id="receptionTime"></p>
+
+                </article>
+
+
+                <!-- WEDDING -->
+
+                <article class="event-card decorated-card">
+
+                    <span class="card-corners"
+                          aria-hidden="true">
+                    </span>
+
+                    <div class="event-icon">❋</div>
+
+                    <h3>Wedding</h3>
+
+                    <div class="card-divider">
+                        ─ ❦ ─
+                    </div>
+
+                    <p id="weddingDate"></p>
+
+                    <p class="muhurtham-label">
+                        Sumuhurtham
+                    </p>
+
+                    <p id="weddingTime"></p>
+
+                </article>
+
+            </div>
+
+            <p id="receptionVenue"></p>
+
+            <div class="ornament">
+                ❦ ───── ❋ ───── ❦
+            </div>
+
+        </section>
+
+
+        <!-- BEAUTIFUL MEMORIES -->
+
+
+<section id="photoGallery" aria-labelledby="galleryHeading">
+
+    <h2 id="galleryHeading">Photo Gallery</h2>
+
+    <div class="ornament" aria-hidden="true">
+        ❦ ───── ❋ ───── ❦
+    </div>
+
+    <!-- Initially visible six photos -->
+
+    <div id="galleryPreview"
+         class="compact-gallery">
+    </div>
+
+    <!-- Additional ten photos -->
+
+    <div id="galleryExpanded" hidden>
+
+        <div id="galleryExtra"
+             class="compact-gallery">
+        </div>
+
+    </div>
+
+    <!-- Single button always at the bottom -->
+
+    <button type="button"
+            id="galleryToggle"
+            class="gallery-toggle"
+            aria-expanded="false"
+            aria-controls="galleryExpanded">
+
+        Show More Photos ↓
+
+    </button>
+
+</section>
+
+
+
+        <!-- WEDDING VENUE -->
+
+        <section>
+
+            <h2>Wedding Venue</h2>
+
+            <img class="wide"
+                 src="assets/images/venue.jpg"
+                 alt="Sample wedding venue"
+                 loading="lazy">
+
+            <h3 id="venueName"></h3>
+
+            <p id="venueAddress"></p>
+
+            <a class="action"
+               id="directionsLink"
+               href="https://www.google.com/maps/dir/?api=1&amp;destination=Penukonda%2C%20Andhra%20Pradesh%2C%20India"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                📍 Get Directions
+
+            </a>
+
+            <iframe id="venueMap"
+                    title="Sample Penukonda location"
+                    loading="lazy"
+                    src="https://maps.google.com/maps?q=Penukonda%2C%20Andhra%20Pradesh%2C%20India&amp;z=14&amp;output=embed">
+            </iframe>
+
+        </section>
+
+
+        <!-- DECORATED FAMILY CONTACTS -->
+
+        <section>
+
+            <h2>Contact Our Families</h2>
+
+            <p class="quote">
+                We are happy to assist you.
+            </p>
+
+            <div class="ornament">
+                ❦ ───── ❋ ───── ❦
+            </div>
+
+            <div class="contacts">
+
+
+                <!-- GROOM FAMILY -->
+
+                <article class="decorated-card">
+
+                    <span class="card-corners"
+                          aria-hidden="true">
+                    </span>
+
+                    <div class="family-icon">❦</div>
+
+                    <h3>Groom's Family</h3>
+
+                    <div class="card-divider">
+                        ─ ❋ ─
+                    </div>
+
+                    <p id="groomContactName"></p>
+
+                    <p id="groomPhoneDisplay">
+                        +91 9177354706
+                    </p>
+
+                    <div class="actions">
+
+                        <a id="groomCall"
+                           class="action"
+                           href="tel:+919177354706">
+
+                            ☎ Call
+
+                        </a>
+
+                        <a id="groomWhatsApp"
+                           class="action whatsapp"
+                           href="https://wa.me/919177354706"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            WhatsApp
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- BRIDE FAMILY -->
+
+                <article class="decorated-card">
+
+                    <span class="card-corners"
+                          aria-hidden="true">
+                    </span>
+
+                    <div class="family-icon">❦</div>
+
+                    <h3>Bride's Family</h3>
+
+                    <div class="card-divider">
+                        ─ ❋ ─
+                    </div>
+
+                    <p id="brideContactName"></p>
+
+                    <p id="bridePhoneDisplay">
+                        +91 9177354706
+                    </p>
+
+                    <div class="actions">
+
+                        <a id="brideCall"
+                           class="action"
+                           href="tel:+919177354706">
+
+                            ☎ Call
+
+                        </a>
+
+                        <a id="brideWhatsApp"
+                           class="action whatsapp"
+                           href="https://wa.me/919177354706"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            WhatsApp
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="ornament">
+                ❦ ───── ❋ ───── ❦
+            </div>
+
+        </section>
+
+
+        <!-- THANK YOU SECTION -->
+
+        <section>
+
+            <h2>Thank You</h2>
+
+            <img class="wide"
+                 src="assets/images/couple5.jpg"
+                 alt="Bride and groom"
+                 loading="lazy">
+
+            <p>
+                Your presence and blessings will make
+                our special day even more memorable.
+            </p>
+
+            <p>🙏</p>
+
+            <p class="quote">With Love</p>
+
+            <h3 id="closingNames"></h3>
+
+            <div class="ornament">
+                ❦ ───── ❋ ───── ❦
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SINGLE BACKGROUND MUSIC -->
+
+    <audio id="backgroundMusic"
+           src="assets/music/temple-bell.mp3"
+           preload="auto"
+           loop>
+    </audio>
+
+
+    <!-- MUSIC PLAY / PAUSE BUTTON -->
+
+    <button id="musicButton"
+            type="button"
+            aria-label="Play music"
+            aria-pressed="false"
+            hidden>
+
+        ♫
+
+    </button>
+
+</body>
+
+</html>
