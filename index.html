@@ -17,37 +17,112 @@
 
 <body>
 
-    <!-- TEMPLE ENTRANCE -->
+    <section id="entrance"
+         class="envelope-entrance photo-entrance">
 
-    <section id="entrance" class="entrance">
+    <div id="welcome">
 
-        <img class="divine"
-             src="assets/images/ganapathi.jpg"
-             alt="Lord Ganapathi">
+        <p class="env-blessing">
+            ॥ శ్రీ గణేశాయ నమః ॥
+        </p>
 
-        <div class="door left"></div>
+        <h1>శుభ వివాహం</h1>
 
-        <div class="door right"></div>
+        <h2>Adithay &amp; Sravani</h2>
 
-        <div id="flowers" aria-hidden="true"></div>
+    </div>
 
-        <div id="welcome">
+    <!-- Real Envelope Images -->
 
-            <h1>శుభ వివాహం</h1>
+    <div class="env-photo-scene" id="weddingEnvelope">
 
-            <p>You are cordially invited</p>
+        <!-- Closed Envelope -->
 
-            <button id="openButton">
-                Open Invitation
-            </button>
+        <img
+            class="closed-envelope"
+            src="assets/images/envelope-closed.png"
+            alt="Wedding invitation envelope">
 
+        <!-- Opened Envelope -->
+
+        <img
+            class="opened-envelope"
+            src="assets/images/envelope-open.png"
+            alt="Opened wedding invitation">
+
+        <!-- Names Inside Card -->
+
+        <div class="env-photo-names">
+            Adithay &amp;<br>Sravani
         </div>
 
-        <button id="continueButton" hidden>
-            View Invitation ↓
+        <!-- Golden Particle Starting Position -->
+
+        <span class="env-seal photo-seal"
+              aria-hidden="true"></span>
+
+        <!-- Clickable Envelope -->
+
+        <button id="envelopeTap"
+                class="env-tap"
+                type="button"
+                aria-label="Open invitation">
         </button>
 
-    </section>
+    </div>
+
+    <div class="env-controls">
+
+        <button id="openButton"
+                class="env-open-button"
+                type="button">
+
+            Open Invitation ✧
+
+        </button>
+
+        <button id="continueButton"
+                class="env-open-button"
+                type="button"
+                hidden>
+
+            View Invitation ↓
+
+        </button>
+
+        <p id="envelopeStatus" class="env-hint">
+            Tap to open invitation
+        </p>
+
+    </div>
+
+</section>
+
+<div id="weddingAtmosphere"
+     aria-hidden="true"></div>
+
+<button id="effectsButton"
+        type="button"
+        hidden>
+
+    ❀ Pause flowers
+
+</button>
+
+<!-- Continuous Flowers Across Full Website -->
+
+<div id="weddingAtmosphere" aria-hidden="true"></div>
+
+<button id="effectsButton"
+        type="button"
+        aria-pressed="true"
+        hidden>
+
+    ❀ Pause flowers
+
+</button>
+
+    
 
 
     <!-- MAIN WEDDING INVITATION -->
@@ -197,80 +272,54 @@
 
             <div class="events-container">
 
+    <!-- Engagement -->
+    <article class="event-card decorated-card">
 
-                <!-- FIXATION -->
+        <span class="card-corners" aria-hidden="true"></span>
 
-                <article class="event-card decorated-card">
+        <h3>💍 Engagement</h3>
 
-                    <span class="card-corners"
-                          aria-hidden="true">
-                    </span>
+        <div class="card-divider">─ ❦ ─</div>
 
-                    <div class="event-icon">❋</div>
+        <p id="fixationDate"></p>
 
-                    <h3>Fixation</h3>
+        <p id="fixationTime"></p>
 
-                    <div class="card-divider">
-                        ─ ❦ ─
-                    </div>
+    </article>
 
-                    <p id="fixationDate"></p>
+    <!-- Reception -->
+    <article class="event-card decorated-card">
 
-                    <p id="fixationTime"></p>
+        <span class="card-corners" aria-hidden="true"></span>
 
-                </article>
+        <h3>💐 Reception</h3>
 
+        <div class="card-divider">─ ❦ ─</div>
 
-                <!-- RECEPTION -->
+        <p id="receptionDate"></p>
 
-                <article class="event-card decorated-card">
+        <p id="receptionTime"></p>
 
-                    <span class="card-corners"
-                          aria-hidden="true">
-                    </span>
+    </article>
 
-                    <div class="event-icon">❋</div>
+    <!-- Wedding -->
+    <article class="event-card decorated-card">
 
-                    <h3>Reception</h3>
+        <span class="card-corners" aria-hidden="true"></span>
 
-                    <div class="card-divider">
-                        ─ ❦ ─
-                    </div>
+        <h3>🪷 Wedding</h3>
 
-                    <p id="receptionDate"></p>
+        <div class="card-divider">─ ❦ ─</div>
 
-                    <p id="receptionTime"></p>
+        <p id="weddingDate"></p>
 
-                </article>
+        <p class="muhurtham-label">Sumuhurtham</p>
 
+        <p id="weddingTime"></p>
 
-                <!-- WEDDING -->
+    </article>
 
-                <article class="event-card decorated-card">
-
-                    <span class="card-corners"
-                          aria-hidden="true">
-                    </span>
-
-                    <div class="event-icon">❋</div>
-
-                    <h3>Wedding</h3>
-
-                    <div class="card-divider">
-                        ─ ❦ ─
-                    </div>
-
-                    <p id="weddingDate"></p>
-
-                    <p class="muhurtham-label">
-                        Sumuhurtham
-                    </p>
-
-                    <p id="weddingTime"></p>
-
-                </article>
-
-            </div>
+</div>
 
             <p id="receptionVenue"></p>
 
@@ -513,7 +562,7 @@
     <audio id="backgroundMusic"
            src="assets/music/temple-bell.mp3"
            preload="auto"
-           loop>
+           >
     </audio>
 
 

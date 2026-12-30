@@ -336,3 +336,1110 @@
     }
 
 }
+/* ========================================
+   COMPACT WEDDING AND CONTACT CARDS
+======================================== */
+
+.events-container,
+.contacts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 340px;
+    gap: 15px;
+    margin: 20px auto;
+}
+
+/* Card Size */
+
+.event-card,
+.contacts article {
+    width: 100%;
+    min-width: 0;
+    min-height: unset;
+    height: auto;
+    padding: 15px 18px;
+    box-sizing: border-box;
+}
+
+/* Card Headings */
+
+.event-card h3,
+.contacts article h3 {
+    font-size: 22px;
+    margin: 6px 0;
+}
+
+/* Reduce Text Spacing */
+
+.event-card p,
+.contacts article p {
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+/* Decorative Divider */
+
+.event-card .card-divider,
+.contacts .card-divider {
+    margin: 7px 0;
+}
+
+/* ========================================
+   CONTACT BUTTONS
+======================================== */
+
+.contacts .actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Rounded Call Button */
+
+.contacts .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    width: auto;
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: 1px solid #d4af37;
+
+    background: linear-gradient(135deg, #93384b, #631326);
+    color: white;
+
+    font-size: 14px;
+    text-decoration: none;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.25s ease;
+}
+
+/* Rounded WhatsApp Button */
+
+.contacts .action.whatsapp {
+    background: linear-gradient(135deg, #2e9867, #176441);
+}
+
+/* Hover Animation */
+
+.contacts .action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Click Animation */
+
+.contacts .action:active {
+    transform: scale(0.96);
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 480px) {
+
+    .events-container,
+    .contacts {
+        max-width: 300px;
+        width: 95%;
+        gap: 12px;
+    }
+
+    .event-card,
+    .contacts article {
+        padding: 12px 15px;
+    }
+
+    .event-card h3,
+    .contacts article h3 {
+        font-size: 20px;
+    }
+
+    .contacts .action {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+}
+/* =========================================
+   ROYAL ENVELOPE OPENING
+========================================= */
+
+#entrance.envelope-entrance {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    max-width: none;
+    height: auto;
+
+    padding: 25px 16px;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fffef9,
+            transparent 60%
+        ),
+        linear-gradient(
+            135deg,
+            #fcf4e3,
+            #fff9ef,
+            #f8efdc
+        );
+}
+
+/* Outer Golden Border */
+
+#entrance.envelope-entrance::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #c2a16e;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Welcome Section */
+
+#entrance.envelope-entrance #welcome {
+    position: relative;
+    inset: auto;
+    transform: none;
+
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 8px;
+
+    border: none;
+    background: transparent;
+    color: #74182d;
+
+    z-index: 2;
+    transition: opacity 0.7s, transform 0.7s;
+}
+
+#entrance.envelope-entrance #welcome h1 {
+    color: #74182d;
+    font-size: clamp(31px, 7vw, 49px);
+    margin: 5px 0;
+}
+
+.env-blessing {
+    color: #996f2e;
+    font-size: 14px;
+    margin: 0;
+}
+
+.env-subtitle {
+    color: #79583e;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+/* =========================================
+   ENVELOPE SIZE AND POSITION
+========================================= */
+
+#entrance .env-stage {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 560px;
+
+    min-height: clamp(280px, 52svh, 410px);
+
+    padding: 0 4px 20px;
+    box-sizing: border-box;
+    perspective: 1200px;
+}
+
+#entrance .env-envelope {
+    position: relative;
+
+    width: min(85vw, 430px);
+    max-width: 100%;
+    aspect-ratio: 1.58;
+
+    perspective: 1000px;
+    isolation: isolate;
+
+    filter: drop-shadow(
+        0 18px 18px rgba(103, 67, 35, 0.22)
+    );
+
+    animation: envFloat 4s ease-in-out infinite;
+}
+
+@keyframes envFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+
+}
+
+/* =========================================
+   ENVELOPE PAPER LAYERS
+========================================= */
+
+.env-back,
+.env-side-left,
+.env-side-right,
+.env-pocket,
+.env-flap,
+.env-border {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.env-back {
+    background: linear-gradient(
+        145deg,
+        #f5e4bf,
+        #fffcf0,
+        #e7c996
+    );
+
+    border: 1px solid #c7a368;
+    z-index: 0;
+}
+
+.env-side-left {
+    background: linear-gradient(
+        130deg,
+        #fff5de,
+        #ead0a2
+    );
+
+    clip-path: polygon(
+        0 0,
+        58% 61%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+.env-side-right {
+    background: linear-gradient(
+        230deg,
+        #fff9e8,
+        #e4c58c
+    );
+
+    clip-path: polygon(
+        100% 0,
+        42% 61%,
+        100% 100%
+    );
+
+    z-index: 3;
+}
+
+.env-pocket {
+    background: linear-gradient(
+        155deg,
+        #e8c796,
+        #fff2d5,
+        #fff8e7,
+        #edcf9b
+    );
+
+    clip-path: polygon(
+        0 100%,
+        0 72%,
+        50% 27%,
+        100% 72%,
+        100% 100%
+    );
+
+    z-index: 4;
+}
+
+/* Envelope Opening Flap */
+
+.env-flap {
+    height: 66%;
+
+    background: linear-gradient(
+        165deg,
+        #fffdf0,
+        #f4dfb7,
+        #d9b77a
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 14%,
+        50% 100%,
+        0 14%
+    );
+
+    border-top: 1px solid #c9a36a;
+    transform-origin: top center;
+    z-index: 5;
+}
+
+/* Golden Decoration */
+
+.env-border {
+    inset: 8px;
+    border: 1px solid #b18b45;
+    z-index: 6;
+}
+
+.env-border::before,
+.env-border::after {
+    content: "❦";
+    position: absolute;
+    color: #ad8240;
+    font-size: clamp(28px, 7vw, 46px);
+    line-height: 1;
+}
+
+.env-border::before {
+    top: 4px;
+    left: 4px;
+    transform: rotate(-40deg);
+}
+
+.env-border::after {
+    bottom: 4px;
+    right: 4px;
+    transform: rotate(140deg);
+}
+
+/* =========================================
+   ROYAL WAX SEAL
+========================================= */
+
+.env-seal {
+    position: absolute;
+    top: 61%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 18%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 34% 26%,
+        #b35465,
+        #861b32,
+        #4a0716
+    );
+
+    border: 2px solid #ab6761;
+
+    box-shadow:
+        inset 0 0 0 4px #520719,
+        0 4px 6px #50142955;
+
+    color: #f2cd79;
+    font-size: clamp(15px, 4.8vw, 25px);
+
+    z-index: 8;
+}
+
+.env-seal-amp {
+    font-size: 0.65em;
+    padding: 0 2px;
+}
+
+/* Names On Envelope */
+
+.env-front-name {
+    position: absolute;
+
+    width: 100%;
+    bottom: 7%;
+    margin: 0;
+
+    font-size: clamp(18px, 5vw, 29px);
+    line-height: 1.2;
+
+    color: #7c2733;
+    font-style: italic;
+
+    z-index: 7;
+    pointer-events: none;
+}
+
+/* Clickable Envelope */
+
+#entrance .env-tap {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+
+    z-index: 9;
+    cursor: pointer;
+}
+
+/* =========================================
+   INVITATION CARD INSIDE ENVELOPE
+========================================= */
+
+.env-inner-card {
+    position: absolute;
+
+    left: 10%;
+    top: 5%;
+
+    width: 80%;
+    height: 92%;
+
+    padding: 6px;
+
+    background: #fffdf5;
+    border: 1px solid #c3a164;
+    border-radius: 3px;
+
+    box-shadow: 0 8px 22px #4e311e22;
+
+    display: flex;
+    flex-direction: column;
+
+    opacity: 0;
+    z-index: 2;
+}
+
+.env-inner-frame {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 2px;
+    padding: 4px;
+
+    border: 3px double #c8a465;
+    background: #fff9eb;
+
+    overflow: hidden;
+}
+
+.env-ganapathi {
+    display: block;
+
+    width: 80%;
+    height: 59%;
+    min-height: 0;
+
+    object-fit: contain;
+    margin: 0 auto;
+
+    border-radius: 3px;
+}
+
+.env-card-blessing {
+    font-size: clamp(8px, 2.5vw, 13px);
+    margin: 0;
+    color: #946a30;
+    line-height: 1.25;
+}
+
+.env-inner-card h2 {
+    font-size: clamp(16px, 4.4vw, 27px);
+    color: #74182d;
+    margin: 2px 0;
+    line-height: 1.15;
+}
+
+.env-divider {
+    color: #b18a48;
+    font-size: 12px;
+}
+
+/* =========================================
+   OPEN INVITATION BUTTON
+========================================= */
+
+.env-controls {
+    min-height: 88px;
+    position: relative;
+    z-index: 10;
+}
+
+#entrance .env-open-button,
+#entrance.envelope-entrance #continueButton {
+    position: static;
+    transform: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 12px 27px;
+
+    background: linear-gradient(
+        145deg,
+        #a03d50,
+        #610c22
+    );
+
+    color: #fff9eb;
+    border: 1px solid #d8b568;
+    border-radius: 50px;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+
+    box-shadow: 0 5px 16px #78314434;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#entrance .env-open-button:disabled {
+    opacity: 0.8;
+    cursor: default;
+}
+
+.env-hint {
+    color: #87674b;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+/* =========================================
+   OPENING ANIMATIONS
+========================================= */
+
+#entrance.env-opening .env-envelope {
+    animation: none;
+}
+
+#entrance.env-opening #welcome {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+#entrance.env-opening .env-seal {
+    animation: envSealOpen 0.72s forwards;
+}
+
+#entrance.env-opening .env-flap {
+    animation: envFlapOpen 1.12s 0.45s forwards;
+}
+
+#entrance.env-opening .env-inner-card {
+    animation: envCardRise 1.35s 1.05s
+        cubic-bezier(0.2, 0.77, 0.26, 1)
+        forwards;
+}
+
+/* Wax Seal Opening */
+
+@keyframes envSealOpen {
+
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    40% {
+        transform: translate(-50%, -50%)
+            scale(1.2)
+            rotate(-7deg);
+    }
+
+    100% {
+        transform: translate(-50%, -35%)
+            scale(0.35)
+            rotate(25deg);
+        opacity: 0;
+    }
+
+}
+
+/* Envelope Flap Opening */
+
+@keyframes envFlapOpen {
+
+    0% {
+        transform: rotateX(0);
+        z-index: 5;
+    }
+
+    49% {
+        z-index: 5;
+    }
+
+    50% {
+        z-index: 1;
+    }
+
+    100% {
+        transform: rotateX(177deg);
+        z-index: 1;
+    }
+
+}
+
+/* Card Coming Out */
+
+@keyframes envCardRise {
+
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-96%);
+        opacity: 1;
+    }
+
+}
+
+/* =========================================
+   CONTINUOUS FLOWERS AND GOLD PARTICLES
+========================================= */
+
+#weddingAtmosphere {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 45;
+}
+
+.wfx-particle {
+    position: absolute;
+
+    top: -35px;
+    left: var(--x);
+
+    width: var(--size);
+    height: calc(var(--size) * 1.25);
+
+    pointer-events: none;
+
+    animation: wfxFall var(--duration)
+        linear var(--delay) both;
+}
+
+/* Rose Petals */
+
+.wfx-petal {
+    border-radius: 82% 12% 70% 20%;
+
+    background: radial-gradient(
+        ellipse at 25% 20%,
+        #fff8e9,
+        var(--petal-color) 52%,
+        #c7537a
+    );
+}
+
+/* Flowers */
+
+.wfx-blossom {
+    width: auto;
+    height: auto;
+
+    font-size: var(--size);
+    color: var(--petal-color);
+}
+
+/* Golden Sparkles */
+
+.wfx-gold {
+    height: var(--size);
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #fffbe2,
+        #e9c363,
+        #ba8527
+    );
+
+    box-shadow: 0 0 8px #e0b149;
+}
+
+/* Flower Falling Animation */
+
+@keyframes wfxFall {
+
+    0% {
+        transform: translateY(-25px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.95;
+    }
+
+    45% {
+        transform: translate3d(
+            calc(var(--drift) * -0.55),
+            48vh,
+            0
+        ) rotate(180deg);
+
+        opacity: 0.85;
+    }
+
+    100% {
+        transform: translate3d(
+            var(--drift),
+            115vh,
+            0
+        ) rotate(490deg);
+
+        opacity: 0;
+    }
+
+}
+
+/* Golden Burst When Clicking Seal */
+
+.wfx-burst {
+    position: absolute;
+
+    top: var(--by);
+    left: var(--bx);
+
+    width: var(--size);
+    height: var(--size);
+
+    border-radius: 50%;
+    background: #efc86a;
+
+    box-shadow: 0 0 7px #ffdfa0;
+
+    pointer-events: none;
+
+    animation: wfxBurst 1.35s ease-out forwards;
+}
+
+@keyframes wfxBurst {
+
+    0% {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(
+            var(--tx),
+            var(--ty)
+        ) scale(0.1);
+
+        opacity: 0;
+    }
+
+}
+
+/* Pause Flowers Button */
+
+#effectsButton {
+    position: fixed;
+
+    left: 12px;
+    bottom: 15px;
+
+    z-index: 9999;
+
+    padding: 10px 15px;
+
+    background: #fff9ed;
+    color: #74182d;
+
+    border: 1px solid #b18a48;
+    border-radius: 30px;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#entrance.envelope-entrance [hidden],
+#effectsButton[hidden] {
+    display: none !important;
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #entrance .env-envelope,
+    #entrance.env-opening .env-seal,
+    #entrance.env-opening .env-flap,
+    #entrance.env-opening .env-inner-card {
+        animation: none !important;
+    }
+
+    #entrance.env-opening .env-seal {
+        opacity: 0;
+    }
+
+    #entrance.env-opening .env-flap {
+        transform: rotateX(177deg);
+        z-index: 1;
+    }
+
+    #entrance.env-opening .env-inner-card {
+        transform: translateY(-96%);
+        opacity: 1;
+    }
+
+    #weddingAtmosphere {
+        display: none;
+    }
+
+}
+/* ========================================
+   REAL PHOTOGRAPH ENVELOPE
+======================================== */
+
+#entrance.photo-entrance {
+    background: linear-gradient(
+        135deg,
+        #fff8e7,
+        #f5dfb5,
+        #fff9ee
+    );
+
+    padding: 20px 12px;
+    gap: 12px;
+}
+
+#entrance.photo-entrance #welcome h2 {
+    color: #74182d;
+    font-size: clamp(22px, 5vw, 32px);
+    margin: 8px 0;
+}
+
+/* Responsive Envelope Container */
+
+.env-photo-scene {
+    position: relative;
+
+    width: min(90vw, 38svh, 400px);
+    aspect-ratio: 941 / 1672;
+
+    flex-shrink: 0;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+    border-radius: 16px;
+
+    box-shadow: 0 12px 35px
+        rgba(153, 111, 46, 0.20);
+}
+
+/* Both Envelope Photographs */
+
+.env-photo-scene img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transition: opacity 1.5s ease,
+                transform 1.5s ease;
+}
+
+/* Closed Envelope */
+
+.closed-envelope {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Opened Envelope */
+
+.opened-envelope {
+    opacity: 0;
+    z-index: 2;
+}
+
+/* Opening Transition */
+
+#entrance.env-opening .closed-envelope {
+    opacity: 0;
+}
+
+#entrance.env-opening .opened-envelope {
+    opacity: 1;
+}
+
+/* Names Appear Inside Open Card */
+
+.env-photo-names {
+    position: absolute;
+
+    top: 35%;
+    left: 47%;
+    width: 55%;
+
+    transform: translate(-50%, -50%)
+               rotate(-10deg);
+
+    color: #74182d;
+
+    font-family: Georgia, serif;
+    font-size: clamp(13px, 2.4vh, 22px);
+    font-style: italic;
+    text-align: center;
+    line-height: 1.3;
+
+    opacity: 0;
+    z-index: 3;
+
+    transition: opacity 1s ease 1s;
+}
+
+#entrance.env-opening .env-photo-names {
+    opacity: 1;
+}
+
+/* Invisible Golden Sparkle Origin */
+
+#entrance .photo-seal {
+    position: absolute;
+
+    top: 51%;
+    left: 53%;
+
+    width: 30px;
+    height: 30px;
+
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Make Entire Envelope Clickable */
+
+#entrance .env-photo-scene .env-tap {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .env-photo-scene img,
+    .env-photo-names {
+        transition: none;
+    }
+
+}
+/* Make Entire Envelope Clickable */
+
+#entrance.photo-entrance #envelopeTap {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    transform: none;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    font-size: 0;
+    color: transparent;
+
+    animation: none;
+    cursor: pointer;
+}
+
+/* Hide Visible Buttons */
+
+#openButton,
+#continueButton {
+    display: none !important;
+}
+
+/* Hide Text After Clicking Envelope */
+
+#entrance.env-opening #envelopeStatus {
+    display: none !important;
+}
+
+/* Hide Entire Opening Section */
+
+#entrance[hidden] {
+    display: none !important;
+}
